@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Objetivos</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Chakra Petch', sans-serif;
+  background: linear-gradient(120deg, #1e1e1e, #2b2b5f);
+  color: white;
+}
+
+.container {
+  width: 90%;
+  margin: 50px auto;
+}
+
+h2 {
+  font-weight: 400;
+  font-size: 28px;
+}
+
+h2 span {
+  color: #6fff57;
+}
+
+.tabs {
+  display: flex;
+  margin-top: 25px;
+  border-bottom: 2px solid #444;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 15px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.tabs button:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.tabs .active {
+  background: #3a375e;
+  border-bottom: 3px solid #6fff57;
+}
+
+.conteudo {
+  margin-top: 40px;
+  background: rgba(0,0,0,0.35);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.aba {
+  display: none;
+  text-align: center;
+}
+
+.aba.ativa {
+  display: block;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+p {
+  color: #ccc;
+}
+
+.timer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.numero {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.label {
+  color: #6fff57;
+  font-size: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h2>Meus objetivos<span>_</span></h2>
+
+  <div class="tabs">
+    <button class="active">Série</button>
+    <button>Livro</button>
+    <button>Estudos</button>
+    <button>Atividades</button>
+  </div>
+
+  <div class="conteudo">
+
+    <div class="aba ativa">
+      <h1>Assistir uma série</h1>
+      <p>Terminar Pretty Little Liars</p>
+      <div class="timer" data-days="9"></div>
+    </div>
+
+    <div class="aba">
+      <h1>Ler um livro</h1>
+      <p>Começar e terminar um novo livro</p>
+      <div class="timer" data-days="5"></div>
+    </div>
+
+    <div class="aba">
+      <h1>Estudos</h1>
+      <p>Estudar matérias em geral</p>
+      <div class="timer" data-days="3"></div>
+    </div>
+
+    <div class="aba">
+      <h1>Atividades</h1>
+      <p>Finalizar todas as atividades</p>
+      <div class="timer" data-days="4"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const tabs = document.querySelectorAll(".tabs button");
+const abas = document.querySelectorAll(".aba");
+
+tabs.forEach((botao, index) => {
+  botao.addEventListener("click", () => {
+    abas.forEach(a => a.classList.remove("ativa"));
+    tabs.forEach(t => t.classList.remove("active"));
+
+    abas[index].classList.add("ativa");
+    botao.classList.add("active");
+  });
+});
+
+const timers = document.querySelectorAll(".timer");
+
+timers.forEach(timer => {
+  const dias = parseInt(timer.dataset.days);
+  const final = new Date().getTime() + dias * 86400000;
+
+  setInterval(() => {
+    const agora = new Date().getTime();
+    const diff = final - agora;
+
+    if (diff <= 0) {
+      timer.innerHTML = "Finalizado";
+      return;
+    }
+
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff / 3600000) % 24);
+    const m = Math.floor((diff / 60000) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    timer.innerHTML = `
+      <div><div class="numero">${d}</div><div class="label">dias</div></div>
+      <div><div class="numero">${h}</div><div class="label">h</div></div>
+      <div><div class="numero">${m}</div><div class="label">m</div></div>
+      <div><div class="numero">${s}</div><div class="label">s</div></div>
+    `;
+  }, 1000);
+});
+</script>
+
+</body>
+</html>
